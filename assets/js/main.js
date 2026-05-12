@@ -58,19 +58,19 @@ container.appendChild(stats.domElement);
 const GRAVITY = 30;
 
 const NUM_SPHERES = 100;
-const SPHERE_RADIUS = 0.2;
 
 const STEPS_PER_FRAME = 5;
 
-const sphereGeometry = new THREE.IcosahedronGeometry(SPHERE_RADIUS, 5);
-const sphereMaterial = new THREE.MeshLambertMaterial({ color: 0xdede8d });
+const SPHERE_RADIUS = 0.2;
+const pyramidGeometry = new THREE.ConeGeometry(SPHERE_RADIUS, SPHERE_RADIUS * 2, 4);
+const pyramidMaterial = new THREE.MeshLambertMaterial({ color: 0xff6633 });
 
 const spheres = [];
 let sphereIdx = 0;
 
 for (let i = 0; i < NUM_SPHERES; i++) {
 
-	const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+	const sphere = new THREE.Mesh(pyramidGeometry, pyramidMaterial);
 	sphere.castShadow = true;
 	sphere.receiveShadow = true;
 
